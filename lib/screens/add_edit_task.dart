@@ -29,17 +29,26 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
     final provider = Provider.of<TaskProvider>(context, listen: false);
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.task == null ? 'Add Task' : 'Edit Task')),
+      appBar: AppBar(
+          backgroundColor: Colors.lightGreen,
+          centerTitle: true,
+          title: Text(widget.task == null ? 'ADD TASK' : 'EDIT TASK',style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white),)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            TextField(controller: _titleController, decoration: const InputDecoration(labelText: 'Title')),
+            TextField(controller: _titleController, decoration: const InputDecoration(
+              border: OutlineInputBorder(),
+                labelText: 'Title')),
             const SizedBox(height: 10),
-            TextField(controller: _descController, decoration: const InputDecoration(labelText: 'Description')),
+            TextField(
+                controller: _descController, decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Description')),
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
+
                 if (_titleController.text.trim().isEmpty) return;
 
                 if (widget.task == null) {
@@ -55,7 +64,13 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
                 }
                 Navigator.pop(context);
               },
-              child: Text(widget.task == null ? 'Add' : 'Update'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.lightGreen
+              ),
+              child: Text(
+style: TextStyle(color: Colors.white),
+
+                  widget.task == null ? 'Add' : 'Update'),
             )
           ],
         ),

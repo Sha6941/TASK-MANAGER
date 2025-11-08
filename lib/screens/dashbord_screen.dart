@@ -14,7 +14,10 @@ class DashboardScreen extends StatelessWidget {
     final pending = provider.pendingTasks;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Dashboard')),
+      appBar: AppBar
+        (backgroundColor: Colors.lightGreen,
+          centerTitle: true,
+          title: const Text('DASHBOARD',style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold,))),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

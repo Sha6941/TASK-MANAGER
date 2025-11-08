@@ -13,6 +13,7 @@ class TaskTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = Provider.of<TaskProvider>(context, listen: false);
     return Card(
+
       child: ListTile(
         title: Text(
           task.title,

@@ -14,9 +14,12 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Task Manager'),
+        backgroundColor: Colors.lightGreen,
+        centerTitle:true,
+        title: const Text('TASK MANAGER',style: TextStyle(color: Colors.white,fontWeight: FontWeight.bold),),
         actions: [
           IconButton(
+            color: Colors.white,
             icon: const Icon(Icons.dashboard_outlined),
             onPressed: () => Navigator.push(
               context,
@@ -35,11 +38,12 @@ class HomeScreen extends StatelessWidget {
         },
       ),
       floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.lightGreen,
         onPressed: () => Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => const AddEditTaskScreen()),
         ),
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.add,color: Colors.white,),
       ),
     );
   }
